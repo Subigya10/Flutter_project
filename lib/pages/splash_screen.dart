@@ -6,9 +6,13 @@ class SplashScreen extends StatefulWidget {
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
+  
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen> 
+  with SingleTickerProviderStateMixin{
+
+    late AnimationController _controller;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,8 +45,36 @@ class _SplashScreenState extends State<SplashScreen> {
         Text(
           "Rent.Lend.Create",
           style: TextStyle(fontSize: 18,color: Colors.white),
-        )
+        ),
+        SizedBox(height:30),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
 
+          Container(
+            width: 10,
+            height:10,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle
+            ),
+          ),
+          SizedBox(width: 8),
+
+          Container(width:10,
+          height:10,
+          decoration: BoxDecoration(
+            color:Colors.white,
+            shape:BoxShape.circle
+          ),),
+          SizedBox(width:8),
+          Container(width:10,height:10,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle
+          ),)
+          ],
+        )
         
         ],
         ),
