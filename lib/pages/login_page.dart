@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'sign_up_page.dart';
+import 'dashboard_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -177,6 +178,7 @@ class _LoginPageState extends State<LoginPage> {
 
                         decoration: InputDecoration(
                           hintText: "you@example.com",
+
                           hintStyle: TextStyle(
                             color: Colors.white38,
                           ),
@@ -310,12 +312,16 @@ class _LoginPageState extends State<LoginPage> {
                       ElevatedButton(
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "Form validated successfully!",
-                                ),
+
+                            // NAVIGATE TO DASHBOARD
+
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const Dashboard(),
                               ),
+                              (route) => false,
                             );
                           }
                         },
@@ -408,7 +414,6 @@ class _LoginPageState extends State<LoginPage> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-
                             Text(
                               "G",
                               style: TextStyle(
@@ -437,7 +442,6 @@ class _LoginPageState extends State<LoginPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-
                           Text(
                             "Don't have an account?",
                             style: TextStyle(

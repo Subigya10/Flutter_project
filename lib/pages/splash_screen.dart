@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
 import 'onboarding_page.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -8,13 +9,27 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
 
-  // AUTOMATIC NAVIGATION
+  // ANIMATION CONTROLLER
+
+  late AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
+
+    // START ANIMATION
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 1200),
+    );
+
+    _controller.repeat();
+
+    // AUTOMATIC NAVIGATION
 
     Future.delayed(Duration(seconds: 3), () {
       if (!mounted) return;
@@ -26,6 +41,44 @@ class _SplashScreenState extends State<SplashScreen> {
         ),
       );
     });
+  }
+
+  // RELEASE ANIMATION CONTROLLER
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  // ANIMATED DOT
+
+  Widget animatedDot(int index) {
+    return AnimatedBuilder(
+      animation: _controller,
+
+      builder: (context, child) {
+
+        double movement = max(
+          0.0,
+          sin((_controller.value * 2 * pi) - (index * 0.8)),
+        );
+
+        return Transform.translate(
+          offset: Offset(0, -movement * 12),
+
+          child: Container(
+            width: 10,
+            height: 10,
+
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -84,42 +137,23 @@ class _SplashScreenState extends State<SplashScreen> {
 
             SizedBox(height: 30),
 
-            // LOADING DOTS
+            // ANIMATED LOADING DOTS
 
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
+
               children: [
 
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                  ),
-                ),
+                animatedDot(0),
 
                 SizedBox(width: 8),
 
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                  ),
-                ),
+                animatedDot(1),
 
                 SizedBox(width: 8),
 
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                  ),
-                ),
+                animatedDot(2),
+
               ],
             ),
           ],
