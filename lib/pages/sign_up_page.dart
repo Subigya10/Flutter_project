@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login_page.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -65,7 +66,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
                     IconButton(
                       onPressed: () {
-                        Navigator.pop(context);
+                        Navigator.maybePop(context);
                       },
                       icon: Icon(
                         Icons.arrow_back,
@@ -167,7 +168,9 @@ class _SignUpPageState extends State<SignUpPage> {
 
                       Text(
                         "Full name",
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
                       ),
 
                       SizedBox(height: 8),
@@ -178,13 +181,16 @@ class _SignUpPageState extends State<SignUpPage> {
 
                         decoration: InputDecoration(
                           hintText: "Enter your full name",
+
                           hintStyle: TextStyle(
                             color: Colors.white38,
                           ),
+
                           prefixIcon: Icon(
                             Icons.person_outline,
                             color: Colors.white54,
                           ),
+
                           filled: true,
                           fillColor: Color(0xFF172443),
 
@@ -207,7 +213,9 @@ class _SignUpPageState extends State<SignUpPage> {
 
                       Text(
                         "Email address",
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
                       ),
 
                       SizedBox(height: 8),
@@ -219,13 +227,16 @@ class _SignUpPageState extends State<SignUpPage> {
 
                         decoration: InputDecoration(
                           hintText: "you@example.com",
+
                           hintStyle: TextStyle(
                             color: Colors.white38,
                           ),
+
                           prefixIcon: Icon(
                             Icons.email_outlined,
                             color: Colors.white54,
                           ),
+
                           filled: true,
                           fillColor: Color(0xFF172443),
 
@@ -254,7 +265,9 @@ class _SignUpPageState extends State<SignUpPage> {
 
                       Text(
                         "Password",
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
                       ),
 
                       SizedBox(height: 8),
@@ -266,6 +279,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
                         decoration: InputDecoration(
                           hintText: "At least 8 characters",
+
                           hintStyle: TextStyle(
                             color: Colors.white38,
                           ),
@@ -302,6 +316,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           if (value == null || value.length < 8) {
                             return "Password must have at least 8 characters";
                           }
+
                           return null;
                         },
                       ),
@@ -312,7 +327,9 @@ class _SignUpPageState extends State<SignUpPage> {
 
                       Text(
                         "Confirm password",
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(
+                          color: Colors.white,
+                        ),
                       ),
 
                       SizedBox(height: 8),
@@ -324,6 +341,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
                         decoration: InputDecoration(
                           hintText: "Repeat your password",
+
                           hintStyle: TextStyle(
                             color: Colors.white38,
                           ),
@@ -361,6 +379,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           if (value != passwordController.text) {
                             return "Passwords do not match";
                           }
+
                           return null;
                         },
                       ),
@@ -372,11 +391,14 @@ class _SignUpPageState extends State<SignUpPage> {
                       ElevatedButton(
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "Form validated successfully!",
-                                ),
+
+                            // NAVIGATE TO LOGIN PAGE
+
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const LoginPage(),
                               ),
                             );
                           }
@@ -427,7 +449,16 @@ class _SignUpPageState extends State<SignUpPage> {
 
                           TextButton(
                             onPressed: () {
-                              // Login navigation goes here
+
+                              // NAVIGATE TO LOGIN PAGE
+
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const LoginPage(),
+                                ),
+                              );
                             },
 
                             child: Text(
