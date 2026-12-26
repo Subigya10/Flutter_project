@@ -20,12 +20,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return  MaterialApp(
       // home:SignUpPage()
       // home:SplashScreen()
-      home:Dashboard()
+      home: const Dashboard(),
       // home:OnboardingPage(),
       // home:LoginPage()
+      theme: ThemeData(fontFamily: 'Poppins'),
 
     );
   }
