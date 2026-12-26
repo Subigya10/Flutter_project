@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+
 import 'dart:math';
+import 'package:material_ui/material_ui.dart';
+
 import 'onboarding_page.dart';
 
 class SplashScreen extends StatefulWidget {
