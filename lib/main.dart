@@ -22,8 +22,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return  MaterialApp(
       // home:SignUpPage()
-      // home:SplashScreen()
-      home: const Dashboard(),
+      home:SplashScreen(),
+      // home: const Dashboard(),
       // home:OnboardingPage(),
       // home:LoginPage()
       theme: ThemeData(fontFamily: 'Poppins'),
