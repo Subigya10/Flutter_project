@@ -11,7 +11,10 @@ class _DashboardState extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      bottomNavigationBar: NavigationBar(destinations: const [
+  NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+  NavigationDestination(icon: Icon(Icons.search), label: 'Explore'),
+]),
       
     );
   }

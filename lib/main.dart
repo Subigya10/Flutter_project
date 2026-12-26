@@ -1,5 +1,6 @@
 
 
+import 'package:gearshare/pages/dashboard_page.dart';
 import 'package:gearshare/pages/login_page.dart';
 import 'package:gearshare/pages/onboarding_page.dart';
 import 'package:gearshare/pages/sign_up_page.dart';
@@ -20,7 +21,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       // home:SignUpPage()
-      home:SplashScreen()
+      // home:SplashScreen()
+      home:Dashboard()
       // home:OnboardingPage(),
       // home:LoginPage()
 
