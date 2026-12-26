@@ -1,6 +1,7 @@
 
 
 import 'package:material_ui/material_ui.dart';
+import 'home_page.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -13,6 +14,7 @@ class _DashboardState extends State<Dashboard> {
   int selectedIndex = 0;
 
   final pages = const [
+   HomePage(),
     
     Center(child: Text('Explore')),
     Center(child: Text('Bookings')),
