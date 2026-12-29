@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       // home:SignUpPage()
+      debugShowCheckedModeBanner: false,
       home: SplashScreen(),
       // home: const Dashboard(),
       // home:OnboardingPage(),
