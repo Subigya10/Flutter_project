@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import 'sign_up_page.dart';
@@ -11,9 +10,7 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-
   int currentPage = 0;
-
   final PageController pageController = PageController();
 
   @override
@@ -22,266 +19,144 @@ class _OnboardingPageState extends State<OnboardingPage> {
     super.dispose();
   }
 
+  void openSignUp() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const SignUpPage()),
+    );
+  }
+
+  // One onboarding page
+  Widget page(IconData icon, String title, String text) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        CircleAvatar(
+          radius: 100,
+          backgroundColor: const Color(0xFF243F83),
+          child: Icon(icon, size: 100, color: Colors.amber),
+        ),
+        const SizedBox(height: 40),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 20),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 25),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 16, color: Colors.white70),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // One dot. The current one is longer.
+  Widget dot(int index) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      width: currentPage == index ? 28 : 10,
+      height: 10,
+      decoration: BoxDecoration(
+        color: currentPage == index ? Colors.amber : Colors.grey,
+        borderRadius: BorderRadius.circular(5),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF121F4A),
-
+      backgroundColor: const Color(0xFF121F4A),
       body: SafeArea(
         child: Column(
           children: [
-
             // SKIP BUTTON
-
             Align(
               alignment: Alignment.topRight,
               child: TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SignUpPage(),
-                    ),
-                  );
-                },
-                child: Text(
-                  "Skip",
+                onPressed: openSignUp,
+                child: const Text(
+                  'Skip',
                   style: TextStyle(color: Colors.amber),
                 ),
               ),
             ),
 
             // ONBOARDING PAGES
-
             Expanded(
               child: PageView(
                 controller: pageController,
-
                 onPageChanged: (index) {
-                  setState(() {
-                    currentPage = index;
-                  });
+                  setState(() => currentPage = index);
                 },
-
                 children: [
-
-                  // PAGE 1
-
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.camera_alt_rounded,
-                        size: 150,
-                        color: Colors.white,
-                      ),
-
-                      SizedBox(height: 40),
-
-                      Text(
-                        "Discover Equipment",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      SizedBox(height: 20),
-
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 25),
-                        child: Text(
-                          "Find cameras, drones and creative gear for your next project.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.white70,
-                          ),
-                        ),
-                      ),
-                    ],
+                  page(
+                    Icons.camera_alt_rounded,
+                    'Discover Equipment',
+                    'Find cameras, drones and creative gear for your next project.',
                   ),
-
-                  // PAGE 2
-
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.calendar_month_rounded,
-                        size: 150,
-                        color: Colors.white,
-                      ),
-
-                      SizedBox(height: 40),
-
-                      Text(
-                        "Rent with Ease",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      SizedBox(height: 20),
-
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 25),
-                        child: Text(
-                          "Choose your equipment, select your dates and book your gear effortlessly.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.white70,
-                          ),
-                        ),
-                      ),
-                    ],
+                  page(
+                    Icons.calendar_month_rounded,
+                    'Rent with Ease',
+                    'Choose your equipment, select your dates and book your gear effortlessly.',
                   ),
-
-                  // PAGE 3
-
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.account_balance_wallet_rounded,
-                        size: 150,
-                        color: Colors.white,
-                      ),
-
-                      SizedBox(height: 40),
-
-                      Text(
-                        "Lend and Earn",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      SizedBox(height: 20),
-
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 25),
-                        child: Text(
-                          "Share your unused equipment and earn money from your gear.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.white70,
-                          ),
-                        ),
-                      ),
-                    ],
+                  page(
+                    Icons.account_balance_wallet_rounded,
+                    'Lend and Earn',
+                    'Share your unused equipment and earn money from your gear.',
                   ),
                 ],
               ),
             ),
-
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
 
             // PAGE INDICATOR DOTS
-
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-
-                // FIRST DOT
-
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: currentPage == 0
-                        ? Colors.amber
-                        : Colors.grey,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-
-                SizedBox(width: 8),
-
-                // SECOND DOT
-
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: currentPage == 1
-                        ? Colors.amber
-                        : Colors.grey,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-
-                SizedBox(width: 8),
-
-                // THIRD DOT
-
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: currentPage == 2
-                        ? Colors.amber
-                        : Colors.grey,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ],
+              children: [dot(0), dot(1), dot(2)],
             ),
-
-            SizedBox(height: 40),
+            const SizedBox(height: 40),
 
             // NEXT BUTTON
-
-            ElevatedButton(
-              onPressed: () {
-                if (currentPage < 2) {
-                  pageController.nextPage(
-                    duration: Duration(milliseconds: 400),
-                    curve: Curves.easeInOut,
-                  );
-                } else {
-
-                  // NAVIGATE TO SIGNUP PAGE
-
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SignUpPage(),
-                    ),
-                  );
-
-                }
-              },
-
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.amber,
-                foregroundColor: Colors.black,
-                minimumSize: Size(300, 70),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(40),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 25),
+              child: ElevatedButton(
+                onPressed: () {
+                  if (currentPage < 2) {
+                    pageController.nextPage(
+                      duration: const Duration(milliseconds: 400),
+                      curve: Curves.easeInOut,
+                    );
+                  } else {
+                    openSignUp();
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.amber,
+                  foregroundColor: const Color(0xFF121F4A),
+                  minimumSize: const Size(double.infinity, 60),
+                  shape: const StadiumBorder(),
                 ),
-              ),
-
-              child: Text(
-                currentPage == 2 ? "Get Started" : "Next",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                child: Text(
+                  currentPage == 2 ? 'Get Started' : 'Next',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
-
-            SizedBox(height: 25),
+            const SizedBox(height: 25),
           ],
         ),
       ),
