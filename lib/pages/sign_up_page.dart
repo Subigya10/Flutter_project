@@ -13,6 +13,8 @@ class _SignUpPageState extends State<SignUpPage> {
   // CONTROLLERS
   final nameController = TextEditingController();
   final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final cityController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
@@ -23,6 +25,8 @@ class _SignUpPageState extends State<SignUpPage> {
   void dispose() {
     nameController.dispose();
     emailController.dispose();
+    phoneController.dispose();
+    cityController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
     super.dispose();
@@ -174,6 +178,62 @@ class _SignUpPageState extends State<SignUpPage> {
                           if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
                               .hasMatch(value.trim())) {
                             return 'Please enter a valid email';
+                          }
+                          return null;
+                        },
+                      ),
+ 
+                      // PHONE NUMBER
+                      label('Phone number'),
+                      TextFormField(
+                        controller: phoneController,
+                        keyboardType: TextInputType.phone,
+                        style: const TextStyle(color: Colors.white),
+                        decoration:
+                            boxStyle('98XXXXXXXX', Icons.phone_outlined),
+                        validator: (value) {
+                          if (value == null ||
+                              !RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
+                            return 'Please enter a 10 digit number';
+                          }
+                          return null;
+                        },
+                      ),
+ 
+                      // GENDER
+                      label('Gender'),
+                      DropdownButtonFormField<String>(
+                        dropdownColor: const Color(0xFF172443),
+                        style: const TextStyle(color: Colors.white),
+                        hint: const Text('Select gender',
+                            style: TextStyle(color: Colors.white38)),
+                        decoration: boxStyle('', Icons.wc),
+                        items: const [
+                          DropdownMenuItem(
+                              value: 'Female', child: Text('Female')),
+                          DropdownMenuItem(value: 'Male', child: Text('Male')),
+                          DropdownMenuItem(
+                              value: 'Other', child: Text('Other')),
+                        ],
+                        onChanged: (value) {},
+                        validator: (value) {
+                          if (value == null) {
+                            return 'Please select your gender';
+                          }
+                          return null;
+                        },
+                      ),
+ 
+                      // CITY
+                      label('City'),
+                      TextFormField(
+                        controller: cityController,
+                        style: const TextStyle(color: Colors.white),
+                        decoration: boxStyle(
+                            'Enter your city', Icons.location_on_outlined),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Please enter your city';
                           }
                           return null;
                         },
